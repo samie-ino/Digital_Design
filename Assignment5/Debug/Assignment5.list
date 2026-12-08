@@ -1,0 +1,776 @@
+
+Assignment5.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   000000bc  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000420  080000bc  080000bc  000010bc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  080004dc  080004e4  000014e4  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  080004dc  080004dc  000014e4  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  080004dc  080004dc  000014e4  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  080004dc  080004e4  000014e4  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  080004dc  080004dc  000014dc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  080004e0  080004e0  000014e0  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  20000000  20000000  000014e4  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          0000001c  20000000  080004e4  00002000  2**2
+                  ALLOC
+ 10 ._user_heap_stack 00000604  2000001c  080004e4  0000201c  2**0
+                  ALLOC
+ 11 .ARM.attributes 00000028  00000000  00000000  000014e4  2**0
+                  CONTENTS, READONLY
+ 12 .debug_info   00000108  00000000  00000000  0000150c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 13 .debug_abbrev 000000ad  00000000  00000000  00001614  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_aranges 00000048  00000000  00000000  000016c8  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_rnglists 0000002d  00000000  00000000  00001710  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_macro  00000fee  00000000  00000000  0000173d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_line   00000597  00000000  00000000  0000272b  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    00003f8f  00000000  00000000  00002cc2  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .comment      00000043  00000000  00000000  00006c51  2**0
+                  CONTENTS, READONLY
+ 20 .debug_frame  0000007c  00000000  00000000  00006c94  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_line_str 00000038  00000000  00000000  00006d10  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+080000bc <__do_global_dtors_aux>:
+ 80000bc:	b510      	push	{r4, lr}
+ 80000be:	4c06      	ldr	r4, [pc, #24]	@ (80000d8 <__do_global_dtors_aux+0x1c>)
+ 80000c0:	7823      	ldrb	r3, [r4, #0]
+ 80000c2:	2b00      	cmp	r3, #0
+ 80000c4:	d107      	bne.n	80000d6 <__do_global_dtors_aux+0x1a>
+ 80000c6:	4b05      	ldr	r3, [pc, #20]	@ (80000dc <__do_global_dtors_aux+0x20>)
+ 80000c8:	2b00      	cmp	r3, #0
+ 80000ca:	d002      	beq.n	80000d2 <__do_global_dtors_aux+0x16>
+ 80000cc:	4804      	ldr	r0, [pc, #16]	@ (80000e0 <__do_global_dtors_aux+0x24>)
+ 80000ce:	e000      	b.n	80000d2 <__do_global_dtors_aux+0x16>
+ 80000d0:	bf00      	nop
+ 80000d2:	2301      	movs	r3, #1
+ 80000d4:	7023      	strb	r3, [r4, #0]
+ 80000d6:	bd10      	pop	{r4, pc}
+ 80000d8:	20000000 	.word	0x20000000
+ 80000dc:	00000000 	.word	0x00000000
+ 80000e0:	080004c4 	.word	0x080004c4
+
+080000e4 <frame_dummy>:
+ 80000e4:	4b04      	ldr	r3, [pc, #16]	@ (80000f8 <frame_dummy+0x14>)
+ 80000e6:	b510      	push	{r4, lr}
+ 80000e8:	2b00      	cmp	r3, #0
+ 80000ea:	d003      	beq.n	80000f4 <frame_dummy+0x10>
+ 80000ec:	4903      	ldr	r1, [pc, #12]	@ (80000fc <frame_dummy+0x18>)
+ 80000ee:	4804      	ldr	r0, [pc, #16]	@ (8000100 <frame_dummy+0x1c>)
+ 80000f0:	e000      	b.n	80000f4 <frame_dummy+0x10>
+ 80000f2:	bf00      	nop
+ 80000f4:	bd10      	pop	{r4, pc}
+ 80000f6:	46c0      	nop			@ (mov r8, r8)
+ 80000f8:	00000000 	.word	0x00000000
+ 80000fc:	20000004 	.word	0x20000004
+ 8000100:	080004c4 	.word	0x080004c4
+
+08000104 <__udivsi3>:
+ 8000104:	2200      	movs	r2, #0
+ 8000106:	0843      	lsrs	r3, r0, #1
+ 8000108:	428b      	cmp	r3, r1
+ 800010a:	d374      	bcc.n	80001f6 <__udivsi3+0xf2>
+ 800010c:	0903      	lsrs	r3, r0, #4
+ 800010e:	428b      	cmp	r3, r1
+ 8000110:	d35f      	bcc.n	80001d2 <__udivsi3+0xce>
+ 8000112:	0a03      	lsrs	r3, r0, #8
+ 8000114:	428b      	cmp	r3, r1
+ 8000116:	d344      	bcc.n	80001a2 <__udivsi3+0x9e>
+ 8000118:	0b03      	lsrs	r3, r0, #12
+ 800011a:	428b      	cmp	r3, r1
+ 800011c:	d328      	bcc.n	8000170 <__udivsi3+0x6c>
+ 800011e:	0c03      	lsrs	r3, r0, #16
+ 8000120:	428b      	cmp	r3, r1
+ 8000122:	d30d      	bcc.n	8000140 <__udivsi3+0x3c>
+ 8000124:	22ff      	movs	r2, #255	@ 0xff
+ 8000126:	0209      	lsls	r1, r1, #8
+ 8000128:	ba12      	rev	r2, r2
+ 800012a:	0c03      	lsrs	r3, r0, #16
+ 800012c:	428b      	cmp	r3, r1
+ 800012e:	d302      	bcc.n	8000136 <__udivsi3+0x32>
+ 8000130:	1212      	asrs	r2, r2, #8
+ 8000132:	0209      	lsls	r1, r1, #8
+ 8000134:	d065      	beq.n	8000202 <__udivsi3+0xfe>
+ 8000136:	0b03      	lsrs	r3, r0, #12
+ 8000138:	428b      	cmp	r3, r1
+ 800013a:	d319      	bcc.n	8000170 <__udivsi3+0x6c>
+ 800013c:	e000      	b.n	8000140 <__udivsi3+0x3c>
+ 800013e:	0a09      	lsrs	r1, r1, #8
+ 8000140:	0bc3      	lsrs	r3, r0, #15
+ 8000142:	428b      	cmp	r3, r1
+ 8000144:	d301      	bcc.n	800014a <__udivsi3+0x46>
+ 8000146:	03cb      	lsls	r3, r1, #15
+ 8000148:	1ac0      	subs	r0, r0, r3
+ 800014a:	4152      	adcs	r2, r2
+ 800014c:	0b83      	lsrs	r3, r0, #14
+ 800014e:	428b      	cmp	r3, r1
+ 8000150:	d301      	bcc.n	8000156 <__udivsi3+0x52>
+ 8000152:	038b      	lsls	r3, r1, #14
+ 8000154:	1ac0      	subs	r0, r0, r3
+ 8000156:	4152      	adcs	r2, r2
+ 8000158:	0b43      	lsrs	r3, r0, #13
+ 800015a:	428b      	cmp	r3, r1
+ 800015c:	d301      	bcc.n	8000162 <__udivsi3+0x5e>
+ 800015e:	034b      	lsls	r3, r1, #13
+ 8000160:	1ac0      	subs	r0, r0, r3
+ 8000162:	4152      	adcs	r2, r2
+ 8000164:	0b03      	lsrs	r3, r0, #12
+ 8000166:	428b      	cmp	r3, r1
+ 8000168:	d301      	bcc.n	800016e <__udivsi3+0x6a>
+ 800016a:	030b      	lsls	r3, r1, #12
+ 800016c:	1ac0      	subs	r0, r0, r3
+ 800016e:	4152      	adcs	r2, r2
+ 8000170:	0ac3      	lsrs	r3, r0, #11
+ 8000172:	428b      	cmp	r3, r1
+ 8000174:	d301      	bcc.n	800017a <__udivsi3+0x76>
+ 8000176:	02cb      	lsls	r3, r1, #11
+ 8000178:	1ac0      	subs	r0, r0, r3
+ 800017a:	4152      	adcs	r2, r2
+ 800017c:	0a83      	lsrs	r3, r0, #10
+ 800017e:	428b      	cmp	r3, r1
+ 8000180:	d301      	bcc.n	8000186 <__udivsi3+0x82>
+ 8000182:	028b      	lsls	r3, r1, #10
+ 8000184:	1ac0      	subs	r0, r0, r3
+ 8000186:	4152      	adcs	r2, r2
+ 8000188:	0a43      	lsrs	r3, r0, #9
+ 800018a:	428b      	cmp	r3, r1
+ 800018c:	d301      	bcc.n	8000192 <__udivsi3+0x8e>
+ 800018e:	024b      	lsls	r3, r1, #9
+ 8000190:	1ac0      	subs	r0, r0, r3
+ 8000192:	4152      	adcs	r2, r2
+ 8000194:	0a03      	lsrs	r3, r0, #8
+ 8000196:	428b      	cmp	r3, r1
+ 8000198:	d301      	bcc.n	800019e <__udivsi3+0x9a>
+ 800019a:	020b      	lsls	r3, r1, #8
+ 800019c:	1ac0      	subs	r0, r0, r3
+ 800019e:	4152      	adcs	r2, r2
+ 80001a0:	d2cd      	bcs.n	800013e <__udivsi3+0x3a>
+ 80001a2:	09c3      	lsrs	r3, r0, #7
+ 80001a4:	428b      	cmp	r3, r1
+ 80001a6:	d301      	bcc.n	80001ac <__udivsi3+0xa8>
+ 80001a8:	01cb      	lsls	r3, r1, #7
+ 80001aa:	1ac0      	subs	r0, r0, r3
+ 80001ac:	4152      	adcs	r2, r2
+ 80001ae:	0983      	lsrs	r3, r0, #6
+ 80001b0:	428b      	cmp	r3, r1
+ 80001b2:	d301      	bcc.n	80001b8 <__udivsi3+0xb4>
+ 80001b4:	018b      	lsls	r3, r1, #6
+ 80001b6:	1ac0      	subs	r0, r0, r3
+ 80001b8:	4152      	adcs	r2, r2
+ 80001ba:	0943      	lsrs	r3, r0, #5
+ 80001bc:	428b      	cmp	r3, r1
+ 80001be:	d301      	bcc.n	80001c4 <__udivsi3+0xc0>
+ 80001c0:	014b      	lsls	r3, r1, #5
+ 80001c2:	1ac0      	subs	r0, r0, r3
+ 80001c4:	4152      	adcs	r2, r2
+ 80001c6:	0903      	lsrs	r3, r0, #4
+ 80001c8:	428b      	cmp	r3, r1
+ 80001ca:	d301      	bcc.n	80001d0 <__udivsi3+0xcc>
+ 80001cc:	010b      	lsls	r3, r1, #4
+ 80001ce:	1ac0      	subs	r0, r0, r3
+ 80001d0:	4152      	adcs	r2, r2
+ 80001d2:	08c3      	lsrs	r3, r0, #3
+ 80001d4:	428b      	cmp	r3, r1
+ 80001d6:	d301      	bcc.n	80001dc <__udivsi3+0xd8>
+ 80001d8:	00cb      	lsls	r3, r1, #3
+ 80001da:	1ac0      	subs	r0, r0, r3
+ 80001dc:	4152      	adcs	r2, r2
+ 80001de:	0883      	lsrs	r3, r0, #2
+ 80001e0:	428b      	cmp	r3, r1
+ 80001e2:	d301      	bcc.n	80001e8 <__udivsi3+0xe4>
+ 80001e4:	008b      	lsls	r3, r1, #2
+ 80001e6:	1ac0      	subs	r0, r0, r3
+ 80001e8:	4152      	adcs	r2, r2
+ 80001ea:	0843      	lsrs	r3, r0, #1
+ 80001ec:	428b      	cmp	r3, r1
+ 80001ee:	d301      	bcc.n	80001f4 <__udivsi3+0xf0>
+ 80001f0:	004b      	lsls	r3, r1, #1
+ 80001f2:	1ac0      	subs	r0, r0, r3
+ 80001f4:	4152      	adcs	r2, r2
+ 80001f6:	1a41      	subs	r1, r0, r1
+ 80001f8:	d200      	bcs.n	80001fc <__udivsi3+0xf8>
+ 80001fa:	4601      	mov	r1, r0
+ 80001fc:	4152      	adcs	r2, r2
+ 80001fe:	4610      	mov	r0, r2
+ 8000200:	4770      	bx	lr
+ 8000202:	e7ff      	b.n	8000204 <__udivsi3+0x100>
+ 8000204:	b501      	push	{r0, lr}
+ 8000206:	2000      	movs	r0, #0
+ 8000208:	f000 f806 	bl	8000218 <__aeabi_idiv0>
+ 800020c:	bd02      	pop	{r1, pc}
+ 800020e:	46c0      	nop			@ (mov r8, r8)
+
+08000210 <__aeabi_uidivmod>:
+ 8000210:	2900      	cmp	r1, #0
+ 8000212:	d0f7      	beq.n	8000204 <__udivsi3+0x100>
+ 8000214:	e776      	b.n	8000104 <__udivsi3>
+ 8000216:	4770      	bx	lr
+
+08000218 <__aeabi_idiv0>:
+ 8000218:	4770      	bx	lr
+ 800021a:	46c0      	nop			@ (mov r8, r8)
+
+0800021c <main>:
+#define TIM3_PSC    (*(volatile uint32_t *)(TIM3_BASE + 0x28))
+#define TIM3_ARR    (*(volatile uint32_t *)(TIM3_BASE + 0x2C))
+#define TIM3_CCR1   (*(volatile uint32_t *)(TIM3_BASE + 0x34))
+
+int main(void)
+{
+ 800021c:	b580      	push	{r7, lr}
+ 800021e:	b084      	sub	sp, #16
+ 8000220:	af00      	add	r7, sp, #0
+    // Store ADC result and PWM pulse width
+    volatile uint32_t result = 0;
+ 8000222:	2300      	movs	r3, #0
+ 8000224:	60bb      	str	r3, [r7, #8]
+    uint32_t pulse_width = 1500;
+ 8000226:	4b68      	ldr	r3, [pc, #416]	@ (80003c8 <main+0x1ac>)
+ 8000228:	60fb      	str	r3, [r7, #12]
+    // -----------------------------------
+    // GPIO CONFIGURATION
+    // -----------------------------------
+
+    // Enable GPIOA clock
+    RCC_IOPENR |= (1U << 0);
+ 800022a:	4b68      	ldr	r3, [pc, #416]	@ (80003cc <main+0x1b0>)
+ 800022c:	681a      	ldr	r2, [r3, #0]
+ 800022e:	4b67      	ldr	r3, [pc, #412]	@ (80003cc <main+0x1b0>)
+ 8000230:	2101      	movs	r1, #1
+ 8000232:	430a      	orrs	r2, r1
+ 8000234:	601a      	str	r2, [r3, #0]
+
+    // Configure PA5 (A3) as analog input
+    // Joystick X-axis connects to A3
+    // MODER5 bits 11:10 = 11
+    GPIOA_MODER &= ~(3U << 10);
+ 8000236:	23a0      	movs	r3, #160	@ 0xa0
+ 8000238:	05db      	lsls	r3, r3, #23
+ 800023a:	681a      	ldr	r2, [r3, #0]
+ 800023c:	23a0      	movs	r3, #160	@ 0xa0
+ 800023e:	05db      	lsls	r3, r3, #23
+ 8000240:	4963      	ldr	r1, [pc, #396]	@ (80003d0 <main+0x1b4>)
+ 8000242:	400a      	ands	r2, r1
+ 8000244:	601a      	str	r2, [r3, #0]
+    GPIOA_MODER |=  (3U << 10);
+ 8000246:	23a0      	movs	r3, #160	@ 0xa0
+ 8000248:	05db      	lsls	r3, r3, #23
+ 800024a:	681a      	ldr	r2, [r3, #0]
+ 800024c:	23a0      	movs	r3, #160	@ 0xa0
+ 800024e:	05db      	lsls	r3, r3, #23
+ 8000250:	21c0      	movs	r1, #192	@ 0xc0
+ 8000252:	0109      	lsls	r1, r1, #4
+ 8000254:	430a      	orrs	r2, r1
+ 8000256:	601a      	str	r2, [r3, #0]
+
+    // Configure PA6 (A6) as alternate function
+    // Oscilloscope probe connects to A6
+    // MODER6 bits 13:12 = 10
+    GPIOA_MODER &= ~(3U << 12);
+ 8000258:	23a0      	movs	r3, #160	@ 0xa0
+ 800025a:	05db      	lsls	r3, r3, #23
+ 800025c:	681a      	ldr	r2, [r3, #0]
+ 800025e:	23a0      	movs	r3, #160	@ 0xa0
+ 8000260:	05db      	lsls	r3, r3, #23
+ 8000262:	495c      	ldr	r1, [pc, #368]	@ (80003d4 <main+0x1b8>)
+ 8000264:	400a      	ands	r2, r1
+ 8000266:	601a      	str	r2, [r3, #0]
+    GPIOA_MODER |=  (2U << 12);
+ 8000268:	23a0      	movs	r3, #160	@ 0xa0
+ 800026a:	05db      	lsls	r3, r3, #23
+ 800026c:	681a      	ldr	r2, [r3, #0]
+ 800026e:	23a0      	movs	r3, #160	@ 0xa0
+ 8000270:	05db      	lsls	r3, r3, #23
+ 8000272:	2180      	movs	r1, #128	@ 0x80
+ 8000274:	0189      	lsls	r1, r1, #6
+ 8000276:	430a      	orrs	r2, r1
+ 8000278:	601a      	str	r2, [r3, #0]
+
+    // Select AF1 for PA6 (TIM3_CH1)
+    GPIOA_AFRL &= ~(0xFU << 24);
+ 800027a:	4b57      	ldr	r3, [pc, #348]	@ (80003d8 <main+0x1bc>)
+ 800027c:	681a      	ldr	r2, [r3, #0]
+ 800027e:	4b56      	ldr	r3, [pc, #344]	@ (80003d8 <main+0x1bc>)
+ 8000280:	4956      	ldr	r1, [pc, #344]	@ (80003dc <main+0x1c0>)
+ 8000282:	400a      	ands	r2, r1
+ 8000284:	601a      	str	r2, [r3, #0]
+    GPIOA_AFRL |=  (1U << 24);
+ 8000286:	4b54      	ldr	r3, [pc, #336]	@ (80003d8 <main+0x1bc>)
+ 8000288:	681a      	ldr	r2, [r3, #0]
+ 800028a:	4b53      	ldr	r3, [pc, #332]	@ (80003d8 <main+0x1bc>)
+ 800028c:	2180      	movs	r1, #128	@ 0x80
+ 800028e:	0449      	lsls	r1, r1, #17
+ 8000290:	430a      	orrs	r2, r1
+ 8000292:	601a      	str	r2, [r3, #0]
+    // -----------------------------------
+    // TIM3 PWM CONFIGURATION
+    // -----------------------------------
+
+    // Enable TIM3 clock
+    RCC_APBENR1 |= (1U << 1);
+ 8000294:	4b52      	ldr	r3, [pc, #328]	@ (80003e0 <main+0x1c4>)
+ 8000296:	681a      	ldr	r2, [r3, #0]
+ 8000298:	4b51      	ldr	r3, [pc, #324]	@ (80003e0 <main+0x1c4>)
+ 800029a:	2102      	movs	r1, #2
+ 800029c:	430a      	orrs	r2, r1
+ 800029e:	601a      	str	r2, [r3, #0]
+
+    // Stop timer before configuration
+    TIM3_CR1 = 0;
+ 80002a0:	4b50      	ldr	r3, [pc, #320]	@ (80003e4 <main+0x1c8>)
+ 80002a2:	2200      	movs	r2, #0
+ 80002a4:	601a      	str	r2, [r3, #0]
+
+    // Prescaler:
+    // 16 MHz / 16 = 1 MHz
+    // Each timer count = 1 microsecond
+    TIM3_PSC = 15;
+ 80002a6:	4b50      	ldr	r3, [pc, #320]	@ (80003e8 <main+0x1cc>)
+ 80002a8:	220f      	movs	r2, #15
+ 80002aa:	601a      	str	r2, [r3, #0]
+
+    // PWM period = 20 ms
+    TIM3_ARR = 19999;
+ 80002ac:	4b4f      	ldr	r3, [pc, #316]	@ (80003ec <main+0x1d0>)
+ 80002ae:	4a50      	ldr	r2, [pc, #320]	@ (80003f0 <main+0x1d4>)
+ 80002b0:	601a      	str	r2, [r3, #0]
+
+    // Initial pulse width = 1.5 ms
+    TIM3_CCR1 = 1500;
+ 80002b2:	4b50      	ldr	r3, [pc, #320]	@ (80003f4 <main+0x1d8>)
+ 80002b4:	4a44      	ldr	r2, [pc, #272]	@ (80003c8 <main+0x1ac>)
+ 80002b6:	601a      	str	r2, [r3, #0]
+
+    // Configure Channel 1 as PWM Mode 1
+    // CC1S = 00 (output)
+    // OC1M = 110 (PWM Mode 1)
+    // OC1PE = 1 (compare preload)
+    TIM3_CCMR1 = (6U << 4) | (1U << 3);
+ 80002b8:	4b4f      	ldr	r3, [pc, #316]	@ (80003f8 <main+0x1dc>)
+ 80002ba:	2268      	movs	r2, #104	@ 0x68
+ 80002bc:	601a      	str	r2, [r3, #0]
+
+    // Enable Channel 1 output
+    // Active-high PWM
+    TIM3_CCER = (1U << 0);
+ 80002be:	4b4f      	ldr	r3, [pc, #316]	@ (80003fc <main+0x1e0>)
+ 80002c0:	2201      	movs	r2, #1
+ 80002c2:	601a      	str	r2, [r3, #0]
+
+    // Enable auto-reload preload
+    TIM3_CR1 |= (1U << 7);
+ 80002c4:	4b47      	ldr	r3, [pc, #284]	@ (80003e4 <main+0x1c8>)
+ 80002c6:	681a      	ldr	r2, [r3, #0]
+ 80002c8:	4b46      	ldr	r3, [pc, #280]	@ (80003e4 <main+0x1c8>)
+ 80002ca:	2180      	movs	r1, #128	@ 0x80
+ 80002cc:	430a      	orrs	r2, r1
+ 80002ce:	601a      	str	r2, [r3, #0]
+
+    // Generate update event
+    TIM3_EGR = (1U << 0);
+ 80002d0:	4b4b      	ldr	r3, [pc, #300]	@ (8000400 <main+0x1e4>)
+ 80002d2:	2201      	movs	r2, #1
+ 80002d4:	601a      	str	r2, [r3, #0]
+
+    // Start TIM3
+    TIM3_CR1 |= (1U << 0);
+ 80002d6:	4b43      	ldr	r3, [pc, #268]	@ (80003e4 <main+0x1c8>)
+ 80002d8:	681a      	ldr	r2, [r3, #0]
+ 80002da:	4b42      	ldr	r3, [pc, #264]	@ (80003e4 <main+0x1c8>)
+ 80002dc:	2101      	movs	r1, #1
+ 80002de:	430a      	orrs	r2, r1
+ 80002e0:	601a      	str	r2, [r3, #0]
+    // -----------------------------------
+    // ADC CONFIGURATION
+    // -----------------------------------
+
+    // Enable ADC clock
+    RCC_APBENR2 |= (1U << 20);
+ 80002e2:	4b48      	ldr	r3, [pc, #288]	@ (8000404 <main+0x1e8>)
+ 80002e4:	681a      	ldr	r2, [r3, #0]
+ 80002e6:	4b47      	ldr	r3, [pc, #284]	@ (8000404 <main+0x1e8>)
+ 80002e8:	2180      	movs	r1, #128	@ 0x80
+ 80002ea:	0349      	lsls	r1, r1, #13
+ 80002ec:	430a      	orrs	r2, r1
+ 80002ee:	601a      	str	r2, [r3, #0]
+
+    // Enable ADC voltage regulator
+    // ADVREGEN = bit 28
+    ADC_CR |= (1U << 28);
+ 80002f0:	4b45      	ldr	r3, [pc, #276]	@ (8000408 <main+0x1ec>)
+ 80002f2:	681a      	ldr	r2, [r3, #0]
+ 80002f4:	4b44      	ldr	r3, [pc, #272]	@ (8000408 <main+0x1ec>)
+ 80002f6:	2180      	movs	r1, #128	@ 0x80
+ 80002f8:	0549      	lsls	r1, r1, #21
+ 80002fa:	430a      	orrs	r2, r1
+ 80002fc:	601a      	str	r2, [r3, #0]
+
+    // Wait for regulator startup
+    // At least 20 microseconds
+    for (volatile uint32_t i = 0; i < 1000; i++)
+ 80002fe:	2300      	movs	r3, #0
+ 8000300:	607b      	str	r3, [r7, #4]
+ 8000302:	e003      	b.n	800030c <main+0xf0>
+    {
+        __asm volatile ("nop");
+ 8000304:	46c0      	nop			@ (mov r8, r8)
+    for (volatile uint32_t i = 0; i < 1000; i++)
+ 8000306:	687b      	ldr	r3, [r7, #4]
+ 8000308:	3301      	adds	r3, #1
+ 800030a:	607b      	str	r3, [r7, #4]
+ 800030c:	687a      	ldr	r2, [r7, #4]
+ 800030e:	23fa      	movs	r3, #250	@ 0xfa
+ 8000310:	009b      	lsls	r3, r3, #2
+ 8000312:	429a      	cmp	r2, r3
+ 8000314:	d3f6      	bcc.n	8000304 <main+0xe8>
+    }
+
+    // Run ADC calibration
+    // ADCAL = bit 31
+    ADC_CR |= (1U << 31);
+ 8000316:	4b3c      	ldr	r3, [pc, #240]	@ (8000408 <main+0x1ec>)
+ 8000318:	681a      	ldr	r2, [r3, #0]
+ 800031a:	4b3b      	ldr	r3, [pc, #236]	@ (8000408 <main+0x1ec>)
+ 800031c:	2180      	movs	r1, #128	@ 0x80
+ 800031e:	0609      	lsls	r1, r1, #24
+ 8000320:	430a      	orrs	r2, r1
+ 8000322:	601a      	str	r2, [r3, #0]
+
+    // Wait until calibration finishes
+    while (ADC_CR & (1U << 31))
+ 8000324:	46c0      	nop			@ (mov r8, r8)
+ 8000326:	4b38      	ldr	r3, [pc, #224]	@ (8000408 <main+0x1ec>)
+ 8000328:	681b      	ldr	r3, [r3, #0]
+ 800032a:	2b00      	cmp	r3, #0
+ 800032c:	dbfb      	blt.n	8000326 <main+0x10a>
+    {
+    }
+
+    // Configure 12-bit resolution
+    // RES bits 4:3 = 00
+    ADC_CFGR1 &= ~(3U << 3);
+ 800032e:	4b37      	ldr	r3, [pc, #220]	@ (800040c <main+0x1f0>)
+ 8000330:	681a      	ldr	r2, [r3, #0]
+ 8000332:	4b36      	ldr	r3, [pc, #216]	@ (800040c <main+0x1f0>)
+ 8000334:	2118      	movs	r1, #24
+ 8000336:	438a      	bics	r2, r1
+ 8000338:	601a      	str	r2, [r3, #0]
+
+    // Set right alignment
+    // ALIGN = bit 5 = 0
+    ADC_CFGR1 &= ~(1U << 5);
+ 800033a:	4b34      	ldr	r3, [pc, #208]	@ (800040c <main+0x1f0>)
+ 800033c:	681a      	ldr	r2, [r3, #0]
+ 800033e:	4b33      	ldr	r3, [pc, #204]	@ (800040c <main+0x1f0>)
+ 8000340:	2120      	movs	r1, #32
+ 8000342:	438a      	bics	r2, r1
+ 8000344:	601a      	str	r2, [r3, #0]
+
+    // Use channel-selection bitmask mode
+    ADC_CFGR1 &= ~(1U << 21);
+ 8000346:	4b31      	ldr	r3, [pc, #196]	@ (800040c <main+0x1f0>)
+ 8000348:	681a      	ldr	r2, [r3, #0]
+ 800034a:	4b30      	ldr	r3, [pc, #192]	@ (800040c <main+0x1f0>)
+ 800034c:	4930      	ldr	r1, [pc, #192]	@ (8000410 <main+0x1f4>)
+ 800034e:	400a      	ands	r2, r1
+ 8000350:	601a      	str	r2, [r3, #0]
+
+    // Configure longer sampling time
+    ADC_SMPR = (7U << 0);
+ 8000352:	4b30      	ldr	r3, [pc, #192]	@ (8000414 <main+0x1f8>)
+ 8000354:	2207      	movs	r2, #7
+ 8000356:	601a      	str	r2, [r3, #0]
+
+    // Select ADC channel 5 (PA5 / A3)
+    ADC_CHSELR = (1U << 5);
+ 8000358:	4b2f      	ldr	r3, [pc, #188]	@ (8000418 <main+0x1fc>)
+ 800035a:	2220      	movs	r2, #32
+ 800035c:	601a      	str	r2, [r3, #0]
+
+    // Clear ADC ready flag
+    ADC_ISR = (1U << 0);
+ 800035e:	4b2f      	ldr	r3, [pc, #188]	@ (800041c <main+0x200>)
+ 8000360:	2201      	movs	r2, #1
+ 8000362:	601a      	str	r2, [r3, #0]
+
+    // Enable ADC
+    ADC_CR |= (1U << 0);
+ 8000364:	4b28      	ldr	r3, [pc, #160]	@ (8000408 <main+0x1ec>)
+ 8000366:	681a      	ldr	r2, [r3, #0]
+ 8000368:	4b27      	ldr	r3, [pc, #156]	@ (8000408 <main+0x1ec>)
+ 800036a:	2101      	movs	r1, #1
+ 800036c:	430a      	orrs	r2, r1
+ 800036e:	601a      	str	r2, [r3, #0]
+
+    // Wait until ADC is ready
+    while (!(ADC_ISR & (1U << 0)))
+ 8000370:	46c0      	nop			@ (mov r8, r8)
+ 8000372:	4b2a      	ldr	r3, [pc, #168]	@ (800041c <main+0x200>)
+ 8000374:	681b      	ldr	r3, [r3, #0]
+ 8000376:	2201      	movs	r2, #1
+ 8000378:	4013      	ands	r3, r2
+ 800037a:	d0fa      	beq.n	8000372 <main+0x156>
+    // -----------------------------------
+
+    while (1)
+    {
+        // Start ADC conversion
+        ADC_CR |= (1U << 2);
+ 800037c:	4b22      	ldr	r3, [pc, #136]	@ (8000408 <main+0x1ec>)
+ 800037e:	681a      	ldr	r2, [r3, #0]
+ 8000380:	4b21      	ldr	r3, [pc, #132]	@ (8000408 <main+0x1ec>)
+ 8000382:	2104      	movs	r1, #4
+ 8000384:	430a      	orrs	r2, r1
+ 8000386:	601a      	str	r2, [r3, #0]
+
+        // Wait until conversion completes
+        // EOC = bit 2
+        while (!(ADC_ISR & (1U << 2)))
+ 8000388:	46c0      	nop			@ (mov r8, r8)
+ 800038a:	4b24      	ldr	r3, [pc, #144]	@ (800041c <main+0x200>)
+ 800038c:	681b      	ldr	r3, [r3, #0]
+ 800038e:	2204      	movs	r2, #4
+ 8000390:	4013      	ands	r3, r2
+ 8000392:	d0fa      	beq.n	800038a <main+0x16e>
+        {
+        }
+
+        // Read 12-bit ADC result
+        // Range: 0 to 4095
+        result = ADC_DR & 0x0FFF;
+ 8000394:	4b22      	ldr	r3, [pc, #136]	@ (8000420 <main+0x204>)
+ 8000396:	681b      	ldr	r3, [r3, #0]
+ 8000398:	051b      	lsls	r3, r3, #20
+ 800039a:	0d1b      	lsrs	r3, r3, #20
+ 800039c:	60bb      	str	r3, [r7, #8]
+
+        // Convert ADC value to PWM pulse width
+        // Minimum = 1000 us (1 ms)
+        // Center  = 1500 us (1.5 ms)
+        // Maximum = 2000 us (2 ms)
+        pulse_width = 1000U + (result * 1000U) / 4095U;
+ 800039e:	68ba      	ldr	r2, [r7, #8]
+ 80003a0:	0013      	movs	r3, r2
+ 80003a2:	015b      	lsls	r3, r3, #5
+ 80003a4:	1a9b      	subs	r3, r3, r2
+ 80003a6:	009b      	lsls	r3, r3, #2
+ 80003a8:	189b      	adds	r3, r3, r2
+ 80003aa:	00db      	lsls	r3, r3, #3
+ 80003ac:	491d      	ldr	r1, [pc, #116]	@ (8000424 <main+0x208>)
+ 80003ae:	0018      	movs	r0, r3
+ 80003b0:	f7ff fea8 	bl	8000104 <__udivsi3>
+ 80003b4:	0003      	movs	r3, r0
+ 80003b6:	22fa      	movs	r2, #250	@ 0xfa
+ 80003b8:	0092      	lsls	r2, r2, #2
+ 80003ba:	4694      	mov	ip, r2
+ 80003bc:	4463      	add	r3, ip
+ 80003be:	60fb      	str	r3, [r7, #12]
+
+        // Update TIM3 Channel 1 pulse width
+        // PWM period remains 20 ms
+        TIM3_CCR1 = pulse_width;
+ 80003c0:	4b0c      	ldr	r3, [pc, #48]	@ (80003f4 <main+0x1d8>)
+ 80003c2:	68fa      	ldr	r2, [r7, #12]
+ 80003c4:	601a      	str	r2, [r3, #0]
+        ADC_CR |= (1U << 2);
+ 80003c6:	e7d9      	b.n	800037c <main+0x160>
+ 80003c8:	000005dc 	.word	0x000005dc
+ 80003cc:	40021034 	.word	0x40021034
+ 80003d0:	fffff3ff 	.word	0xfffff3ff
+ 80003d4:	ffffcfff 	.word	0xffffcfff
+ 80003d8:	50000020 	.word	0x50000020
+ 80003dc:	f0ffffff 	.word	0xf0ffffff
+ 80003e0:	4002103c 	.word	0x4002103c
+ 80003e4:	40000400 	.word	0x40000400
+ 80003e8:	40000428 	.word	0x40000428
+ 80003ec:	4000042c 	.word	0x4000042c
+ 80003f0:	00004e1f 	.word	0x00004e1f
+ 80003f4:	40000434 	.word	0x40000434
+ 80003f8:	40000418 	.word	0x40000418
+ 80003fc:	40000420 	.word	0x40000420
+ 8000400:	40000414 	.word	0x40000414
+ 8000404:	40021040 	.word	0x40021040
+ 8000408:	40012408 	.word	0x40012408
+ 800040c:	4001240c 	.word	0x4001240c
+ 8000410:	ffdfffff 	.word	0xffdfffff
+ 8000414:	40012414 	.word	0x40012414
+ 8000418:	40012428 	.word	0x40012428
+ 800041c:	40012400 	.word	0x40012400
+ 8000420:	40012440 	.word	0x40012440
+ 8000424:	00000fff 	.word	0x00000fff
+
+08000428 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 8000428:	480d      	ldr	r0, [pc, #52]	@ (8000460 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 800042a:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 800042c:	e000      	b.n	8000430 <Reset_Handler+0x8>
+ 800042e:	bf00      	nop
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 8000430:	480c      	ldr	r0, [pc, #48]	@ (8000464 <LoopForever+0x6>)
+  ldr r1, =_edata
+ 8000432:	490d      	ldr	r1, [pc, #52]	@ (8000468 <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 8000434:	4a0d      	ldr	r2, [pc, #52]	@ (800046c <LoopForever+0xe>)
+  movs r3, #0
+ 8000436:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 8000438:	e002      	b.n	8000440 <LoopCopyDataInit>
+
+0800043a <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 800043a:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 800043c:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 800043e:	3304      	adds	r3, #4
+
+08000440 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 8000440:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 8000442:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 8000444:	d3f9      	bcc.n	800043a <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 8000446:	4a0a      	ldr	r2, [pc, #40]	@ (8000470 <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 8000448:	4c0a      	ldr	r4, [pc, #40]	@ (8000474 <LoopForever+0x16>)
+  movs r3, #0
+ 800044a:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 800044c:	e001      	b.n	8000452 <LoopFillZerobss>
+
+0800044e <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 800044e:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 8000450:	3204      	adds	r2, #4
+
+08000452 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 8000452:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 8000454:	d3fb      	bcc.n	800044e <FillZerobss>
+
+/* Call static constructors */
+  bl __libc_init_array
+ 8000456:	f000 f811 	bl	800047c <__libc_init_array>
+/* Call the application's entry point.*/
+  bl main
+ 800045a:	f7ff fedf 	bl	800021c <main>
+
+0800045e <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 800045e:	e7fe      	b.n	800045e <LoopForever>
+  ldr   r0, =_estack
+ 8000460:	20002000 	.word	0x20002000
+  ldr r0, =_sdata
+ 8000464:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 8000468:	20000000 	.word	0x20000000
+  ldr r2, =_sidata
+ 800046c:	080004e4 	.word	0x080004e4
+  ldr r2, =_sbss
+ 8000470:	20000000 	.word	0x20000000
+  ldr r4, =_ebss
+ 8000474:	2000001c 	.word	0x2000001c
+
+08000478 <ADC_COMP_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8000478:	e7fe      	b.n	8000478 <ADC_COMP_IRQHandler>
+	...
+
+0800047c <__libc_init_array>:
+ 800047c:	b570      	push	{r4, r5, r6, lr}
+ 800047e:	2600      	movs	r6, #0
+ 8000480:	4c0c      	ldr	r4, [pc, #48]	@ (80004b4 <__libc_init_array+0x38>)
+ 8000482:	4d0d      	ldr	r5, [pc, #52]	@ (80004b8 <__libc_init_array+0x3c>)
+ 8000484:	1b64      	subs	r4, r4, r5
+ 8000486:	10a4      	asrs	r4, r4, #2
+ 8000488:	42a6      	cmp	r6, r4
+ 800048a:	d109      	bne.n	80004a0 <__libc_init_array+0x24>
+ 800048c:	2600      	movs	r6, #0
+ 800048e:	f000 f819 	bl	80004c4 <_init>
+ 8000492:	4c0a      	ldr	r4, [pc, #40]	@ (80004bc <__libc_init_array+0x40>)
+ 8000494:	4d0a      	ldr	r5, [pc, #40]	@ (80004c0 <__libc_init_array+0x44>)
+ 8000496:	1b64      	subs	r4, r4, r5
+ 8000498:	10a4      	asrs	r4, r4, #2
+ 800049a:	42a6      	cmp	r6, r4
+ 800049c:	d105      	bne.n	80004aa <__libc_init_array+0x2e>
+ 800049e:	bd70      	pop	{r4, r5, r6, pc}
+ 80004a0:	00b3      	lsls	r3, r6, #2
+ 80004a2:	58eb      	ldr	r3, [r5, r3]
+ 80004a4:	4798      	blx	r3
+ 80004a6:	3601      	adds	r6, #1
+ 80004a8:	e7ee      	b.n	8000488 <__libc_init_array+0xc>
+ 80004aa:	00b3      	lsls	r3, r6, #2
+ 80004ac:	58eb      	ldr	r3, [r5, r3]
+ 80004ae:	4798      	blx	r3
+ 80004b0:	3601      	adds	r6, #1
+ 80004b2:	e7f2      	b.n	800049a <__libc_init_array+0x1e>
+ 80004b4:	080004dc 	.word	0x080004dc
+ 80004b8:	080004dc 	.word	0x080004dc
+ 80004bc:	080004e0 	.word	0x080004e0
+ 80004c0:	080004dc 	.word	0x080004dc
+
+080004c4 <_init>:
+ 80004c4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80004c6:	46c0      	nop			@ (mov r8, r8)
+ 80004c8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 80004ca:	bc08      	pop	{r3}
+ 80004cc:	469e      	mov	lr, r3
+ 80004ce:	4770      	bx	lr
+
+080004d0 <_fini>:
+ 80004d0:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 80004d2:	46c0      	nop			@ (mov r8, r8)
+ 80004d4:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 80004d6:	bc08      	pop	{r3}
+ 80004d8:	469e      	mov	lr, r3
+ 80004da:	4770      	bx	lr
