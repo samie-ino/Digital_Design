@@ -1,8 +1,0 @@
-../Src/main.c:71:6:SysTick_Handler	8	static
-../Src/main.c:76:6:systick_init	8	static
-../Src/main.c:87:6:wait_ms	24	static
-../Src/main.c:97:6:i2c_init	8	static
-../Src/main.c:129:5:i2c_write	40	static
-../Src/main.c:186:5:i2c_read	24	static
-../Src/main.c:281:6:display_number	48	static
-../Src/main.c:311:5:main	40	static
